@@ -5,7 +5,7 @@
 
 DEVICE_PATH := device/lenovo/TB310XU
 
-# A/B
+# A/B (Virtual A/B, verified from live lpdump)
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS := \
     boot \
@@ -33,6 +33,14 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 
+# Enable 64-bit for non-zygote (ref: xiaomi/mt6768-common)
+ZYGOTE_FORCE_64 := true
+TARGET_DYNAMIC_64_32_MEDIASERVER := true
+TARGET_DYNAMIC_64_32_DRMSERVER := true
+
+# APEX
+DEXPREOPT_GENERATE_APEX_IMAGE := true
+
 # Bootloader
 BOARD_VENDOR := lenovo
 TARGET_BOOTLOADER_BOARD_NAME := t6100a_lte
@@ -44,6 +52,7 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x07c08000
+BOARD_SECOND_OFFSET := 0xbff88000
 BOARD_KERNEL_TAGS_OFFSET := 0x0bc08000
 BOARD_DTB_OFFSET := 0x0bc08000
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
@@ -60,16 +69,18 @@ BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_MKBOOTIMG_ARGS := --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --second_offset $(BOARD_SECOND_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
-# Kernel (prebuilt stock Lenovo 4.19.191 kernel — populate kernel/lenovo/TB310XU)
+# Kernel (prebuilt stock Lenovo S000916_260105_ROW 4.19.191 — includes AW88166 0x2066 audio & exact vermagic)
 TARGET_FORCE_PREBUILT_KERNEL := true
-TARGET_PREBUILT_KERNEL := kernel/lenovo/TB310XU/Image.gz
-TARGET_PREBUILT_DTB := kernel/lenovo/TB310XU/dtb.img
-BOARD_PREBUILT_DTBOIMAGE := kernel/lenovo/TB310XU/dtbo.img
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilts/Image.gz
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilts/dtb.img
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilts/dtbo.img
+BOARD_KERNEL_IMAGE_NAME := Image.gz
 
 # Partitions (verified directly from live lpdump + blockdev --getsize64)
 BOARD_FLASH_BLOCK_SIZE := 131072
@@ -95,9 +106,15 @@ BOARD_ROOT_EXTRA_FOLDERS += metadata
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_PRODUCT := product
 
+# Reserve space for GApps
+-include vendor/lineage/config/BoardConfigReservedSize.mk
+
 # Platform
 TARGET_BOARD_PLATFORM := mt6768
 BOARD_HAS_MTK_HARDWARE := true
+
+# Display
+TARGET_USES_VULKAN := true
 
 # AVB
 BOARD_AVB_ENABLE := true
@@ -133,7 +150,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true
 
-# SEPolicy
+# SEPolicy (ref: transsion/mt6768-common 15.0 + xiaomi/mt6768-common)
+include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
