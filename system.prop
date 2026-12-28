@@ -1,0 +1,5 @@
+# TB310XU system properties
+ro.telephony.default_network=9,9
+ro.config.ringtone=Ring_Synth_04.ogg
+ro.config.notification_sound=pixiedust.ogg
+ro.config.alarm_alert=Alarm_Classic.ogg

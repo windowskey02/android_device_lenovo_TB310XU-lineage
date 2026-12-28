@@ -1,0 +1,3 @@
+# TB310XU product properties
+ro.sf.lcd_density=200
+ro.product.characteristics=tablet
