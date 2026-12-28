@@ -184,10 +184,8 @@ $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 
 PRODUCT_PACKAGES += \
     wpa_supplicant \
-    hostapd \
     libwifi-hal-wrapper \
-    android.hardware.wifi-service \
-    wlan_assistant
+    android.hardware.wifi-service
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
