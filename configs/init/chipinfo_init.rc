@@ -1,7 +1,5 @@
-on early-init
-    exec_background - system system -- /vendor/bin/chipinfo
-
+# /vendor/bin/chipinfo is not shipped; set SoC props directly instead of
+# blocking post-fs-data forever on wait_for_prop ro.vendor.soc.model_ready 1.
 on post-fs-data
-    wait_for_prop ro.vendor.soc.model_ready 1
-    setprop ro.soc.model ${ro.vendor.soc.model}
-    setprop ro.soc.manufacturer ${ro.vendor.soc.manufacturer}
+    setprop ro.soc.model MT6768
+    setprop ro.soc.manufacturer MediaTek
