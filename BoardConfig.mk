@@ -61,8 +61,9 @@ TARGET_NO_RECOVERY := true
 
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
-# Start permissive for initial bringup; remove once sepolicy denials are fixed
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+# NOTE: Do NOT add androidboot.selinux=permissive here — stock S000916 4.19.191
+# kernel has CONFIG_SECURITY_SELINUX_DEVELOP unset, so Android 15 init aborts
+# with "security_setenforce(false) failed: Invalid argument" and reboots to bootloader.
 
 BOARD_MKBOOTIMG_ARGS := --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
