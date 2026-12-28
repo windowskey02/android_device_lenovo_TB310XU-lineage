@@ -15,8 +15,7 @@ AB_OTA_PARTITIONS := \
     vbmeta \
     vbmeta_system \
     vbmeta_vendor \
-    vendor \
-    vendor_boot
+    vendor
 
 # Architecture (arm64 + arm, verified from TB310XU vendor_build.prop)
 TARGET_ARCH := arm64
