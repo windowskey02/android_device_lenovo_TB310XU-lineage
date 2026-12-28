@@ -953,3 +953,9 @@ vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 vendor/lib64/libwifitest.so
 vendor/lib64/vendor.mediatek.hardware.apmonitor@2.0.so
 vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
+
+# Bluetooth / Boot Control (stock HIDL HALs for lineage-22.2)
+vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek
+vendor/bin/hw/android.hardware.boot@1.2-service
+vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-mediatek.so
+vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so

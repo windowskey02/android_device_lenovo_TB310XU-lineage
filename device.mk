@@ -29,12 +29,9 @@ TARGET_SCREEN_WIDTH := 800
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := tvdpi
 
-# A/B & Boot Control (ref: motorola/mt6768-common)
+# A/B & Boot Control (stock android.hardware.boot@1.2-service is in vendor blobs)
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.mediatek \
-    android.hardware.boot-service.mediatek_recovery \
     create_pl_dev \
-    create_pl_dev.recovery \
     update_engine \
     update_engine_sideload \
     update_verifier \
@@ -54,7 +51,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
     FILESYSTEM_TYPE_vendor=ext4 \
     POSTINSTALL_OPTIONAL_vendor=true
 
-# Audio (ref: xiaomi/mt6768-common, TB310XU uses audio@7.0 + dual AW88166 SmartPA)
+# Audio (TB310XU uses audio@7.0 + dual AW88166 SmartPA)
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
     android.hardware.audio@7.0-impl:32 \
@@ -74,22 +71,16 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 
-# Bluetooth
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.mediatek
-
 # Cgroup
 PRODUCT_COPY_FILES += \
     system/core/libprocessgroup/profiles/cgroups_30.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
     system/core/libprocessgroup/profiles/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
-# Chipinfo & Display
+# Display (stock composer@2.1-service & allocator@4.0 are in vendor blobs)
 PRODUCT_PACKAGES += \
-    chipinfo \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.memtrack-service.mediatek
+    android.hardware.memtrack-service.mediatek-mali
 
-# DRM
+# DRM (stock widevine@1.4 is in vendor blobs)
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
@@ -98,36 +89,26 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
     android.hardware.gatekeeper@1.0-service
 
-# Health
+# Health (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
     android.hardware.health-service.mediatek-recovery
-
-# IMS / MediaTek Frameworks (ref: xiaomi/mt6768-common)
-$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
-$(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
 
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
 
-# Media & Seccomp
+# Media & Seccomp (live-dumped from TB310XU)
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/seccomp_policy/,$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy) \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
-# Overlays (MediaTek MSSI)
-$(call inherit-product, hardware/mediatek/overlay/mssi.mk)
-
-# Power
+# Power (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
+    android.hardware.power-service-mediatek \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub \
     libmtkperf_client_vendor \
     libmtkperf_client
-
-# Properties
-include hardware/mediatek/configs/properties/vendor_logtag.mk
 
 # Permissions (only hardware features present on TB310XU)
 PRODUCT_COPY_FILES += \
@@ -162,7 +143,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml
 
-# Rootdir / fstab / init rc (live-dumped from TB310XU)
+# Rootdir / fstab / init rc (live-dumped from TB310XU, OSS HAL conflicts pruned)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6768 \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.mt6768 \
@@ -175,32 +156,30 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
-# Soong namespaces
+# Soong namespaces (only namespaces that exist in lineage-22.2)
 PRODUCT_SOONG_NAMESPACES += \
-    hardware/google/interfaces \
-    hardware/google/pixel \
-    hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
     $(LOCAL_PATH)
 
-# Thermal
+# Thermal (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.mediatek
+    android.hardware.thermal-service.mediatek \
+    thermal_symlinks_mediatek
 
 # UFFD GC disabled — stock 4.19.191 kernel has CONFIG_USERFAULTFD not set
 PRODUCT_ENABLE_UFFD_GC := false
 
-# USB
+# USB (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek \
     android.hardware.usb.gadget-service.mediatek
 
-# Vibrator
+# Vibrator (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek
 
-# Wi-Fi (ref: xiaomi/mt6768-common)
+# Wi-Fi (verified in hardware/mediatek lineage-22.2)
 $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 
 PRODUCT_PACKAGES += \
@@ -213,5 +192,5 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
 
-# Inherit proprietary vendor blobs when generated
+# Inherit proprietary vendor blobs
 $(call inherit-product-if-exists, vendor/lenovo/TB310XU/TB310XU-vendor.mk)
