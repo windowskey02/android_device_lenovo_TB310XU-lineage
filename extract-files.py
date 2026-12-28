@@ -76,6 +76,16 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
         .replace_needed('libsfplugin_ccodec_utils.so', 'libsfplugin_ccodec_utils-v31.so')
         .replace_needed('libui.so', 'libui-v34.so'),
+    'vendor/lib64/libteei_daemon_vfs.so': blob_fixup()
+        .add_needed('liblog.so'),
+    (
+        'vendor/lib/libnvram.so',
+        'vendor/lib64/libnvram.so',
+        'vendor/lib64/libsysenv.so',
+        'vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so',
+        'vendor/bin/factory',
+    ): blob_fixup()
+        .add_needed('libbase_shim.so'),
 }
 
 module = ExtractUtilsModule(
