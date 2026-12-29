@@ -28,6 +28,11 @@ TARGET_SCREEN_HEIGHT := 1340
 TARGET_SCREEN_WIDTH := 800
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := tvdpi
+PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+
+# Phone / Dialer (common_full_tablet omits Dialer)
+PRODUCT_PACKAGES += \
+    Dialer
 
 # A/B & Boot Control (OSS AOSP AIDL IBootControl — stock Android 12 boot@1.2-service never registers on A15)
 PRODUCT_PACKAGES += \
