@@ -49,8 +49,9 @@ on boot
     setprop sys.usb.ffs.aio_compat 0
     setprop vendor.usb.controller "musb-hdrc"
     setprop vendor.usb.pid 0x201C
-    enable vendor.usb-gadget-hal
-    start vendor.usb-gadget-hal
+    # Do not start vendor.usb-gadget-hal under sys.usb.configfs=1; it expects
+    # configfs=2 and system-writable /config/usb_gadget/g1/UDC, breaking MTP.
+    setprop vendor.usb.ffs.mtp.ready 1
     setprop vendor.usb.acm_cnt 0
     setprop vendor.usb.acm_port0 ""
     setprop vendor.usb.acm_port1 ""
