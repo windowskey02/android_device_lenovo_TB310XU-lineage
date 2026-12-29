@@ -228,6 +228,8 @@ PRODUCT_PACKAGES += \
     android.hardware.gnss@1.1.vendor \
     android.hardware.gnss@2.0.vendor \
     android.hardware.gnss@2.1.vendor \
+    android.hardware.graphics.composer@2.1.vendor \
+    android.hardware.graphics.composer@2.1-resources.vendor \
     android.hardware.keymaster@4.0.vendor \
     android.hardware.keymaster@4.1.vendor \
     android.hardware.media.c2@1.2.vendor:64 \
@@ -258,6 +260,8 @@ PRODUCT_PACKAGES += \
     libgatekeeper.vendor \
     libhidltransport.vendor \
     libhwbinder.vendor \
+    libhwc2on1adapter \
+    libhwc2onfbadapter \
     libion.vendor \
     libkeymaster4.vendor \
     libkeymaster41.vendor \
