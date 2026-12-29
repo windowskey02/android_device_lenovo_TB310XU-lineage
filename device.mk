@@ -105,12 +105,15 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/seccomp_policy/,$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy) \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media/,$(TARGET_COPY_OUT_VENDOR)/etc)
 
-# Power (verified in hardware/mediatek lineage-22.2)
+# Power (OSS Lineage libperfmgr — hardware/mediatek's power-service-mediatek is a shared lib, not a service binary)
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-mediatek \
+    android.hardware.power-service.lineage-libperfmgr \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub \
     libmtkperf_client_vendor \
     libmtkperf_client
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Permissions (only hardware features present on TB310XU)
 PRODUCT_COPY_FILES += \
@@ -231,9 +234,12 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl@1.2.vendor:64 \
     libcodec2_hidl_plugin:64 \
     libcodec2_vndk.vendor:64 \
+    libdrm.vendor \
     libexif.vendor \
     libexpat.vendor \
     libgatekeeper.vendor \
+    libhidltransport.vendor \
+    libhwbinder.vendor \
     libkeymaster4.vendor \
     libkeymaster41.vendor \
     libkeymaster4_1support.vendor \
