@@ -53,7 +53,25 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
         .add_needed('libshim_sensors.so'),
     'vendor/lib64/libcam.utils.sensorprovider.so': blob_fixup()
-        .add_needed('libshim_sensors.so'),
+        .add_needed('libshim_sensors.so')
+        .replace_needed('libutils.so', 'libutils-v32.so'),
+    (
+        'vendor/bin/hw/camerahalserver',
+        'vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so',
+        'vendor/lib64/libmtkcam_stdutils.so',
+        'vendor/lib64/libmtkcam_device3_app.so',
+        'vendor/lib64/libmtkcam_device3_hal.so',
+        'vendor/lib64/libmtkcam_device3_utils.so',
+        'vendor/lib64/libmtkcam.featurepipe.capture.so',
+        'vendor/lib64/libmtkcam.featurepipe.streaming.so',
+        'vendor/lib64/libmtkcam_hwnode.so',
+        'vendor/lib64/libmtkcam_hwutils.so',
+        'vendor/lib64/libmtkcam_pipelinemodel_isp.so',
+        'vendor/lib64/libcam.hal3a.v3.so',
+        'vendor/lib64/libcam.iopipe.so',
+        'vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service',
+    ): blob_fixup()
+        .replace_needed('libutils.so', 'libutils-v32.so'),
     (
         'vendor/lib64/libaalservice.so',
         'vendor/lib64/librgbwlightsensor.so',

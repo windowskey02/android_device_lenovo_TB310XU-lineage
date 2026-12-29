@@ -3,5 +3,3 @@ service pq-2-2 /vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
     user system
     group system graphics
     capabilities SYS_NICE
-    # Disabled until libutils-v32 shim is added (A15 RefBase::incStrongRequireStrong abort)
-    disabled

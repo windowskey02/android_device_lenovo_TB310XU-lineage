@@ -99,6 +99,7 @@ PRODUCT_PACKAGES += \
 # Health (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
+    charger_res_images_vendor \
     android.hardware.health-service.mediatek-recovery
 
 # Lights
@@ -127,7 +128,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
-    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
+    frameworks/native/data/etc/android.hardware.camera.autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.autofocus.xml \
     frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     frameworks/native/data/etc/android.hardware.faketouch.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.faketouch.xml \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
@@ -195,6 +196,13 @@ PRODUCT_PACKAGES += \
     libdpframework_symlink \
     libmtk_drvb_32_symlink \
     vulkan_mt6768_symlink
+
+# VNDK / compat libs for MTK Android 13 vendor blobs (camera, pq)
+PRODUCT_PACKAGES += \
+    libutils-v32
+
+PRODUCT_COPY_FILES += \
+    prebuilts/vndk/v34/arm64/arch-arm64-armv8-a/shared/vndk-core/libtinyxml2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxml2-v34.so
 
 # Widevine protobuf 3.9.1 vendorcompat
 PRODUCT_PACKAGES += \
