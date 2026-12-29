@@ -7,3 +7,6 @@ ro.config.media_vol_steps=15
 ro.config.vc_call_vol_steps=7
 ro.config.alarm_vol_steps=7
 ro.config.system_vol_steps=7
+
+# VoLTE override (paired with stock com.mediatek.ims)
+persist.dbg.volte_avail_ovr=1
