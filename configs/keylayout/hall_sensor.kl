@@ -1,0 +1,6 @@
+# Lenovo Tab M9 (TB310XU) Hall sensor for official folio case
+# Confirmed via getevent on /dev/input/event3 (odm:hall_sensor@7):
+#   0x00fc (252) = cover closed (DOWN/UP pulse)
+#   0x00fb (251) = cover opened (DOWN/UP pulse)
+key 252   SLEEP
+key 251   WAKEUP

@@ -197,12 +197,27 @@ PRODUCT_PACKAGES += \
     libmtk_drvb_32_symlink \
     vulkan_mt6768_symlink
 
-# VNDK / compat libs for MTK Android 13 vendor blobs (camera, pq)
+# Keylayout (official Lenovo folio case Hall sensor)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/keylayout/hall_sensor.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/hall_sensor.kl
+
+# VNDK / compat libs for MTK Android 13 vendor blobs (camera, pq, codec2)
 PRODUCT_PACKAGES += \
+    libavservices_minijail_vendor \
+    libstagefright_foundation-v33 \
     libutils-v32
 
 PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v34/arm64/arch-arm64-armv8-a/shared/vndk-core/libtinyxml2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxml2-v34.so
+    prebuilts/vndk/v34/arm64/arch-arm64-armv8-a/shared/vndk-core/libtinyxml2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxml2-v34.so \
+    prebuilts/vndk/v34/arm64/arch-arm64-armv8-a/shared/vndk-core/libui.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libui-v34.so \
+    prebuilts/vndk/v34/arm64/arch-arm64-armv8-a/shared/vndk-sp/android.hardware.graphics.common-V4-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.graphics.common-V4-ndk.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_hidl@1.0-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_hidl@1.0-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_hidl@1.1-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_hidl@1.1-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_hidl@1.2-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_hidl@1.2-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_hidl_plugin-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_hidl_plugin-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_soft_common-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_soft_common-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_vndk-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_vndk-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libsfplugin_ccodec_utils-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsfplugin_ccodec_utils-v31.so
 
 # Widevine protobuf 3.9.1 vendorcompat
 PRODUCT_PACKAGES += \
