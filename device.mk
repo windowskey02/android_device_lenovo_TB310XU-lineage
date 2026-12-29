@@ -217,7 +217,12 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_hidl_plugin-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_hidl_plugin-v31.so \
     vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_soft_common-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_soft_common-v31.so \
     vendor/lenovo/TB310XU/proprietary/vendor/lib64/libcodec2_vndk-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcodec2_vndk-v31.so \
-    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libsfplugin_ccodec_utils-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsfplugin_ccodec_utils-v31.so
+    vendor/lenovo/TB310XU/proprietary/vendor/lib64/libsfplugin_ccodec_utils-v31.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsfplugin_ccodec_utils-v31.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib/libged.so:$(TARGET_COPY_OUT_VENDOR)/lib/libged.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib/libgpud.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgpud.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib/libgralloc_extra.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgralloc_extra.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib/libgralloc_metadata.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgralloc_metadata.so \
+    vendor/lenovo/TB310XU/proprietary/vendor/lib/libgralloctypes_mtk.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgralloctypes_mtk.so
 
 # Widevine protobuf 3.9.1 vendorcompat
 PRODUCT_PACKAGES += \
