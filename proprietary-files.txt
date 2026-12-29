@@ -957,3 +957,11 @@ vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
 # Bluetooth (stock HIDL HAL for lineage-22.2; Boot Control uses OSS com.android.hardware.boot)
 vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek
 vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-mediatek.so
+
+# Missing vendor deps extracted from stock S000916 vendor_a
+vendor/lib/libdapparamstorage.so
+vendor/lib/libladder.so
+vendor/lib64/libdapparamstorage.so
+vendor/lib64/libdlbdsservice.so
+vendor/lib64/libladder.so
+vendor/lib64/vendor.mediatek.hardware.camera.isphal@1.1.so

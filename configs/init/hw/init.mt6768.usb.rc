@@ -48,6 +48,8 @@ on boot
     setprop sys.usb.configfs 1
     setprop sys.usb.ffs.aio_compat 0
     setprop vendor.usb.controller "musb-hdrc"
+    enable vendor.usb-gadget-hal
+    start vendor.usb-gadget-hal
     setprop vendor.usb.acm_cnt 0
     setprop vendor.usb.acm_port0 ""
     setprop vendor.usb.acm_port1 ""
@@ -93,6 +95,8 @@ on charger
     mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
     setprop sys.usb.configfs 1
     setprop vendor.usb.controller "musb-hdrc"
+    enable vendor.usb-gadget-hal
+    start vendor.usb-gadget-hal
     setprop vendor.usb.acm_cnt 0
     setprop vendor.usb.acm_port0 ""
     setprop vendor.usb.acm_port1 ""

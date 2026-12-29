@@ -176,11 +176,25 @@ PRODUCT_PACKAGES += \
 
 # Missing vendor HIDL/HAL shared libraries (Android 15 dropped VNDK APEXes)
 PRODUCT_PACKAGES += \
+    android.hardware.audio.common@5.0.vendor \
+    android.hardware.audio.common@6.0.vendor \
+    android.hardware.audio.common@6.0-util.vendor \
+    android.hardware.audio.common@7.0.vendor \
+    android.hardware.audio.common@7.0-util.vendor \
+    android.hardware.audio.effect@6.0.vendor \
+    android.hardware.audio@6.0.vendor \
+    android.hardware.audio@7.0.vendor \
+    android.hardware.bluetooth.audio@2.0.vendor \
+    android.hardware.bluetooth.audio@2.1.vendor \
     android.hardware.bluetooth@1.0.vendor \
     android.hardware.bluetooth@1.1.vendor \
+    android.hardware.camera.device@3.5.vendor \
+    android.hardware.camera.device@3.6.vendor \
     android.hardware.camera.provider@2.4.vendor \
     android.hardware.camera.provider@2.5.vendor \
     android.hardware.camera.provider@2.6.vendor \
+    android.frameworks.sensorservice@1.0.vendor \
+    android.hidl.allocator@1.0.vendor \
     android.hardware.drm@1.0.vendor \
     android.hardware.drm@1.1.vendor \
     android.hardware.drm@1.2.vendor \
@@ -197,6 +211,8 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0.vendor \
     android.hardware.keymaster@4.1.vendor \
     android.hardware.media.c2@1.2.vendor:64 \
+    android.hardware.power@1.0.vendor \
+    android.hardware.power@1.2.vendor \
     android.hardware.radio.config@1.3.vendor \
     android.hardware.radio@1.2.vendor \
     android.hardware.radio@1.3.vendor \
@@ -208,20 +224,36 @@ PRODUCT_PACKAGES += \
     android.hardware.tetheroffload.config@1.0.vendor \
     android.hardware.tetheroffload.control@1.0.vendor \
     android.hardware.tetheroffload.control@1.1.vendor \
+    android.hardware.thermal@1.0.vendor \
+    android.hardware.thermal@2.0.vendor \
     libalsautils \
+    libcamera_metadata.vendor \
     libcodec2_hidl@1.2.vendor:64 \
     libcodec2_hidl_plugin:64 \
     libcodec2_vndk.vendor:64 \
+    libexif.vendor \
+    libexpat.vendor \
+    libgatekeeper.vendor \
     libkeymaster4.vendor \
     libkeymaster41.vendor \
     libkeymaster4_1support.vendor \
     libkeymaster_messages.vendor \
-    libtinycompress
+    libnetutils.vendor \
+    libprocessgroup.vendor \
+    libsensorndkbridge \
+    libsysutils.vendor \
+    libtinyalsa.vendor \
+    libtinycompress \
+    libunwindstack.vendor \
+    libutilscallstack.vendor
 
 # Thermal (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.mediatek \
     thermal_symlinks_mediatek
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/thermal/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
 # UFFD GC disabled — stock 4.19.191 kernel has CONFIG_USERFAULTFD not set
 PRODUCT_ENABLE_UFFD_GC := false

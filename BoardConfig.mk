@@ -32,8 +32,8 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 
-# Enable 64-bit for non-zygote (ref: xiaomi/mt6768-common)
-ZYGOTE_FORCE_64 := true
+# Note: Do NOT set ZYGOTE_FORCE_64 := true — vendor/build.prop uses zygote64_32,
+# and ZYGOTE_FORCE_64 leaves ro.product.cpu.abilist32 empty, aborting zygote_secondary.
 TARGET_DYNAMIC_64_32_MEDIASERVER := true
 TARGET_DYNAMIC_64_32_DRMSERVER := true
 
