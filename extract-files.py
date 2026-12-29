@@ -49,8 +49,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libcodec2_vndk.so', 'libcodec2_vndk-v31.so'),
     'vendor/lib64/hw/sensors.mediatek.V2.0.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
+    'vendor/bin/mnld': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
+        .add_needed('libshim_sensors.so'),
     (
-        'vendor/bin/mnld',
         'vendor/lib64/libaalservice.so',
         'vendor/lib64/librgbwlightsensor.so',
     ): blob_fixup()

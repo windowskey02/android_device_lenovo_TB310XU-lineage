@@ -117,6 +117,7 @@ PRODUCT_COPY_FILES += \
 
 # Permissions (only hardware features present on TB310XU)
 PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
@@ -185,8 +186,15 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_PACKAGES += \
     libbase_shim \
     libpgshim \
+    libshim_sensors \
     libdpframework_symlink \
+    libmtk_drvb_32_symlink \
     vulkan_mt6768_symlink
+
+# Widevine protobuf 3.9.1 vendorcompat
+PRODUCT_PACKAGES += \
+    libprotobuf-cpp-lite-3.9.1-vendorcompat \
+    libprotobuf-cpp-full-3.9.1-vendorcompat
 
 # SurfaceFlinger (skip primeShaderCache hole-punch abort on Mali-G52 / legacy HWC)
 PRODUCT_VENDOR_PROPERTIES += \

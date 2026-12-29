@@ -13,11 +13,31 @@ cc_library_shared {
     compile_multilib: "64",
 }
 
+cc_library_shared {
+    name: "libshim_sensors",
+    whole_static_libs: [
+        "android.hardware.sensors@1.0-convert",
+    ],
+    shared_libs: [
+        "libhardware",
+        "libhidlbase",
+        "android.hardware.sensors@1.0",
+    ],
+    vendor: true,
+}
+
 install_symlink {
     name: "libdpframework_symlink",
     vendor: true,
     installed_location: "lib64/libdpframework.so",
     symlink_target: "mt6768/libdpframework.so",
+}
+
+install_symlink {
+    name: "libmtk_drvb_32_symlink",
+    vendor: true,
+    installed_location: "lib/libmtk_drvb.so",
+    symlink_target: "mt6768/libmtk_drvb.so",
 }
 
 install_symlink {
