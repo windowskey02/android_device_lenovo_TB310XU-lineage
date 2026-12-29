@@ -82,7 +82,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libnvram.so',
         'vendor/lib64/libnvram.so',
         'vendor/lib64/libsysenv.so',
-        'vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so',
         'vendor/bin/factory',
     ): blob_fixup()
         .add_needed('libbase_shim.so'),

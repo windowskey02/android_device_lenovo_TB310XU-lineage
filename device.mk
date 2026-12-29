@@ -29,11 +29,10 @@ TARGET_SCREEN_WIDTH := 800
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := tvdpi
 
-# A/B & Boot Control (stock android.hardware.boot@1.2-service is in vendor blobs)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.boot@1.2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.boot@1.2.xml
-
+# A/B & Boot Control (OSS AOSP AIDL IBootControl — stock Android 12 boot@1.2-service never registers on A15)
 PRODUCT_PACKAGES += \
+    com.android.hardware.boot \
+    android.hardware.boot-service.default_recovery \
     create_pl_dev \
     update_engine \
     update_engine_sideload \

@@ -110,7 +110,8 @@ on early-fs
 
 on fs
     write /proc/bootprof "INIT:fs"
-    start vendor.boot-hal-1-2
+    # Replaced by OSS AIDL com.android.hardware.boot (class early_hal)
+    # start vendor.boot-hal-1-2
 
     # mount fstab
     write /proc/bootprof "INIT:Mount_START"
