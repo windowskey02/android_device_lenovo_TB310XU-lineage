@@ -52,6 +52,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
         .add_needed('libshim_sensors.so'),
+    'vendor/lib64/libcam.utils.sensorprovider.so': blob_fixup()
+        .add_needed('libshim_sensors.so'),
     (
         'vendor/lib64/libaalservice.so',
         'vendor/lib64/librgbwlightsensor.so',
