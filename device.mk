@@ -295,6 +295,7 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl_plugin:64 \
     libcodec2_vndk.vendor:64 \
     libcurl.vendor \
+    libdmabufheap.vendor \
     libdrm.vendor \
     libexif.vendor \
     libexpat.vendor \
