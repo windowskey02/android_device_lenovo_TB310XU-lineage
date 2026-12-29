@@ -30,6 +30,9 @@ PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := tvdpi
 
 # A/B & Boot Control (stock android.hardware.boot@1.2-service is in vendor blobs)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.boot@1.2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.boot@1.2.xml
+
 PRODUCT_PACKAGES += \
     create_pl_dev \
     update_engine \
