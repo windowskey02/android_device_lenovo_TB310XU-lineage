@@ -201,18 +201,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/keylayout/hall_sensor.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/hall_sensor.kl
 
-# IMS / VoLTE (stock TB310XU com.mediatek.ims + minimal MTK jars)
-PRODUCT_PACKAGES += \
-    ImsService
-
-PRODUCT_BOOT_JARS += \
-    mediatek-common \
-    mediatek-ims-base
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
-    $(LOCAL_PATH)/configs/sysconfig/com.mediatek.ims.config.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/com.mediatek.ims.config.xml
-
 # VNDK / compat libs for MTK Android 13 vendor blobs (camera, pq, codec2)
 PRODUCT_PACKAGES += \
     libavservices_minijail_vendor \

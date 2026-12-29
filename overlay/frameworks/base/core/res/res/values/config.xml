@@ -2,9 +2,4 @@
 <resources>
     <!-- TB310XU has no hardware navigation keys; enable software navbar & gestures -->
     <bool name="config_showNavigationBar">true</bool>
-
-    <!-- Enable VoLTE via stock MTK ImsService (com.mediatek.ims) -->
-    <bool name="config_device_volte_available">true</bool>
-    <bool name="config_carrier_volte_available">true</bool>
-    <bool name="config_carrier_volte_tty_supported">true</bool>
 </resources>
