@@ -152,6 +152,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6768 \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt8786 \
+    $(LOCAL_PATH)/rootdir/etc/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.mt6768 \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.mt8786 \
     $(LOCAL_PATH)/rootdir/etc/fstab.mt6768:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.mt6768 \
@@ -162,7 +163,11 @@ PRODUCT_COPY_FILES += \
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@2.0-subhal-impl-1.0:64
+    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors@2.0-subhal-impl-1.0:64 \
+    android.hardware.sensors@1.0.vendor \
+    android.hardware.sensors@2.1.vendor \
+    android.hardware.sensors@2.0-ScopedWakelock.vendor
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
@@ -176,9 +181,18 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libmtkperf_client \
     $(LOCAL_PATH)
 
-# Shims
+# Shims & Symlinks
 PRODUCT_PACKAGES += \
-    libbase_shim
+    libbase_shim \
+    libpgshim \
+    libdpframework_symlink \
+    vulkan_mt6768_symlink
+
+# SurfaceFlinger (skip primeShaderCache hole-punch abort on Mali-G52 / legacy HWC)
+PRODUCT_VENDOR_PROPERTIES += \
+    service.sf.prime_shader_cache=0 \
+    debug.sf.disable_client_composition_cache=1 \
+    debug.sf.enable_gl_backpressure=0
 
 # Missing vendor HIDL/HAL shared libraries (Android 15 dropped VNDK APEXes)
 PRODUCT_PACKAGES += \
@@ -237,12 +251,14 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl@1.2.vendor:64 \
     libcodec2_hidl_plugin:64 \
     libcodec2_vndk.vendor:64 \
+    libcurl.vendor \
     libdrm.vendor \
     libexif.vendor \
     libexpat.vendor \
     libgatekeeper.vendor \
     libhidltransport.vendor \
     libhwbinder.vendor \
+    libion.vendor \
     libkeymaster4.vendor \
     libkeymaster41.vendor \
     libkeymaster4_1support.vendor \
@@ -254,7 +270,9 @@ PRODUCT_PACKAGES += \
     libtinyalsa.vendor \
     libtinycompress \
     libunwindstack.vendor \
-    libutilscallstack.vendor
+    libutilscallstack.vendor \
+    vendor.mediatek.hardware.mtkpower@1.0.vendor \
+    vendor.mediatek.hardware.mtkpower@1.1.vendor
 
 # Thermal (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \

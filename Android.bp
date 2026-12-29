@@ -5,3 +5,24 @@
 
 soong_namespace {
 }
+
+cc_library_shared {
+    name: "libpgshim",
+    srcs: ["libshims/pg_shim.c"],
+    vendor: true,
+    compile_multilib: "64",
+}
+
+install_symlink {
+    name: "libdpframework_symlink",
+    vendor: true,
+    installed_location: "lib64/libdpframework.so",
+    symlink_target: "mt6768/libdpframework.so",
+}
+
+install_symlink {
+    name: "vulkan_mt6768_symlink",
+    vendor: true,
+    installed_location: "lib64/hw/vulkan.mt6768.so",
+    symlink_target: "../egl/libGLES_mali.so",
+}
