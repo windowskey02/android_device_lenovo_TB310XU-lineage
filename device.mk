@@ -169,6 +169,9 @@ PRODUCT_COPY_FILES += \
 
 # Soong namespaces (only namespaces that exist in lineage-22.2)
 PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/interfaces \
+    hardware/google/pixel \
+    hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
     $(LOCAL_PATH)
