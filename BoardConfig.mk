@@ -141,7 +141,10 @@ BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/manifest.xml \
     $(DEVICE_PATH)/configs/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml \
-    $(DEVICE_PATH)/configs/vintf/manifest/manifest_media_c2_V1_2_default.xml
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_media_c2_V1_2_default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/gnss-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/gnss@2.1-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/lbs_hidl_service@1.0.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
 # Properties

@@ -2,4 +2,7 @@
 <resources>
     <!-- TB310XU has no hardware navigation keys; enable software navbar & gestures -->
     <bool name="config_showNavigationBar">true</bool>
+
+    <!-- MT6768 Accdet reports 3.5mm jack insertion via /dev/input/event0 (ACCDET) EV_SW, not extcon -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
 </resources>
