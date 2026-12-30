@@ -331,10 +331,9 @@ PRODUCT_COPY_FILES += \
 # UFFD GC disabled — stock 4.19.191 kernel has CONFIG_USERFAULTFD not set
 PRODUCT_ENABLE_UFFD_GC := false
 
-# USB (verified in hardware/mediatek lineage-22.2)
+# USB (verified in hardware/mediatek lineage-22.2; stock uses sys.usb.configfs=1 without usb.gadget HAL)
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.mediatek \
-    android.hardware.usb.gadget-service.mediatek
+    android.hardware.usb-service.mediatek
 
 # Vibrator (verified in hardware/mediatek lineage-22.2)
 PRODUCT_PACKAGES += \
